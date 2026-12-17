@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Environment & encrypted/plaintext secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+*.enc
+*.enc.json
+*.key
+
+# Runtime session state & locally imported external problem banks
+data/sessions/
+data/imported_problems.json
+data/secrets.enc.json
+
+# Testing & caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
