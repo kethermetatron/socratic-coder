@@ -265,75 +265,78 @@
     .btn-secondary { background: var(--surface); color: var(--ink); border: 1px solid var(--line-strong); }
     .btn-secondary:hover { background: var(--surface-hover); border-color: var(--accent-border); }
 
-    /* Interactive IDE Mockup Window */
+    /* Real-Machine Showcase Frame */
     .stage-frame {
       margin-top: 36px;
       border-radius: 18px;
       border: 1px solid var(--line-strong);
-      background: var(--surface);
+      background: #0b0e14;
       box-shadow: var(--shadow-frame);
       overflow: hidden;
     }
     .stage-chrome {
-      height: 40px;
-      padding: 0 16px;
+      min-height: 44px;
+      padding: 8px 16px;
       border-bottom: 1px solid var(--line);
       background: var(--surface-subtle);
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
-    .dots { display: inline-flex; gap: 6px; }
+    .dots { display: inline-flex; gap: 6px; align-items: center; }
     .dot { width: 10px; height: 10px; border-radius: 999px; background: var(--line-strong); }
-    .chrome-title { font-size: 12px; color: var(--ink-3); font-weight: 500; }
-    .demo-tabs { display: flex; gap: 6px; }
+    .dot.r { background: #ff5f56; }
+    .dot.y { background: #ffbd2e; }
+    .dot.g { background: #27c93f; }
+    .chrome-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      color: var(--ink-2);
+      font-weight: 500;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--emerald);
+      box-shadow: 0 0 0 3px var(--emerald-soft);
+    }
+    .demo-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
     .demo-tab {
       border: 1px solid var(--line-strong);
       background: transparent;
       color: var(--ink-2);
       border-radius: 999px;
-      padding: 3px 11px;
+      padding: 4px 11px;
       font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
+      transition: background-color 0.15s, color 0.15s, border-color 0.15s;
     }
+    .demo-tab:hover { color: var(--ink); border-color: var(--accent-border); }
     .demo-tab.is-active { background: var(--accent); color: #fff; border-color: transparent; }
 
-    .ide-grid {
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      min-height: 360px;
+    .media-stage {
+      position: relative;
+      background: #0b0e14;
+      line-height: 0;
     }
-    .ide-left {
-      padding: 18px;
-      border-right: 1px solid var(--line);
-      background: var(--code-bg);
-      color: #e2e8f0;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12.6px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
+    .media-stage img {
+      display: block;
+      width: 100%;
+      height: auto;
     }
-    .ide-left pre { margin: 0; white-space: pre-wrap; line-height: 1.55; }
-    .console-pill {
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.1);
-      background: rgba(255,255,255,0.03);
-      font-size: 12px;
-      line-height: 1.5;
+    .stage-caption {
+      text-align: center;
+      color: var(--ink-2);
+      font-size: 13.4px;
+      margin: 14px auto 0;
+      max-width: 760px;
     }
-    .ide-right {
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      background: var(--surface);
-    }
-    .badge-row { display: flex; flex-wrap: wrap; gap: 6px; }
     .badge {
       display: inline-flex;
       align-items: center;
@@ -350,29 +353,6 @@
     .badge.amber { background: var(--amber-soft); color: var(--amber); border-color: transparent; }
     .badge.rose { background: var(--rose-soft); color: var(--rose); border-color: transparent; }
     .badge.blue { background: var(--accent-soft); color: var(--accent); border-color: var(--accent-border); }
-
-    .chat-bubble {
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: var(--surface-subtle);
-      font-size: 13.4px;
-      color: var(--ink);
-    }
-    .chat-bubble.user {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-      font-size: 13px;
-    }
-    .chat-q {
-      margin-top: 8px;
-      padding: 9px 12px;
-      border-radius: 9px;
-      background: var(--emerald-soft);
-      color: var(--emerald);
-      font-size: 13px;
-      font-weight: 600;
-    }
 
     /* Strip */
     .traits-strip {
@@ -517,19 +497,29 @@
       </div>
     </section>
 
-    <!-- Interactive Live Walkthrough Frame -->
-    <section class="stage-frame" aria-label="Interactive workflow preview">
+    <!-- Real-Machine Dark-Mode Showcase Frame -->
+    <section class="stage-frame" aria-label="Real-machine dark-mode demo">
       <div class="stage-chrome">
-        <div class="dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-        <span class="chrome-title" data-en="Interactive Workflow Preview" data-zh="核心机制交互预览">Interactive Workflow Preview</span>
+        <div class="dots">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        </div>
+        <span class="chrome-title">
+          <span class="live-dot"></span>
+          <span data-en="Real-Machine Recording · LeetCode #14 Longest Common Prefix" data-zh="实机暗色调演示 · 力扣 #14 最长公共前缀">Real-Machine Recording · LeetCode #14 Longest Common Prefix</span>
+        </span>
         <div class="demo-tabs">
-          <button class="demo-tab is-active" data-demo="hack" type="button" data-en="🎯 Anti-Greedy Hack" data-zh="🎯 反贪心 Hack">🎯 Anti-Greedy Hack</button>
-          <button class="demo-tab" data-demo="guardrail" type="button" data-en="🛡️ Anti-Spoiler Guardrail" data-zh="🛡️ 防剧透拦截">🛡️ Anti-Spoiler Guardrail</button>
-          <button class="demo-tab" data-demo="prechat" type="button" data-en="💬 Pre-Code Brainstorm" data-zh="💬 写前审题引导">💬 Pre-Code Brainstorm</button>
+          <button class="demo-tab is-active" data-media="gif" type="button" data-en="▶ Live GIF" data-zh="▶ 完整实机 GIF">▶ Live GIF</button>
+          <button class="demo-tab" data-media="import" type="button" data-en="🔗 LeetCode Import" data-zh="🔗 力扣拉取">🔗 LeetCode Import</button>
+          <button class="demo-tab" data-media="guardrail" type="button" data-en="🛡️ Anti-Spoiler" data-zh="🛡️ 防剧透拦截">🛡️ Anti-Spoiler</button>
+          <button class="demo-tab" data-media="buggy" type="button" data-en="🧪 Sandbox Debug" data-zh="🧪 沙箱排错">🧪 Sandbox Debug</button>
+          <button class="demo-tab" data-media="pass" type="button" data-en="🎉 8/8 &amp; L4 Review" data-zh="🎉 全绿与 L4 复盘">🎉 8/8 &amp; L4 Review</button>
         </div>
       </div>
-      <div class="ide-grid" id="demoGrid"></div>
+      <div class="media-stage">
+        <img id="stageImg" src="./assets/demo-lcp-live.gif" alt="Socratic Coder real-machine dark-mode demo on LeetCode #14 Longest Common Prefix">
+      </div>
     </section>
+    <p class="stage-caption" id="stageCaption"></p>
 
     <div class="traits-strip">
       <span><strong data-en="Zero Docker" data-zh="零 Docker 依赖">Zero Docker</strong> · <span data-en="Isolated python -I Sandbox" data-zh="隔离 python -I 沙箱">Isolated python -I Sandbox</span></span>
@@ -676,102 +666,44 @@ cd socratic-coder
   </main>
 
   <script>
-    const DEMOS = {
-      hack: {
-        en: {
-          code: `class Solution:\n    def coinChange(self, coins, amount):\n        # Flawed greedy: picks largest coin first\n        coins.sort(reverse=True)\n        cnt, rem = 0, amount\n        for c in coins:\n            cnt += rem // c\n            rem %= c\n        return cnt if rem == 0 else -1`,
-          console: `⚠️ Public Examples: 3/3 PASSED ([1,2,5], 11 -> 3)\n🎯 Hack Counterexample PROVEN in Sandbox:\n   Input: [[1, 3, 4], 6]  |  Yours: 3  |  Oracle: 2`,
-          badges: [
-            { text: "L1 · CONCEPT", cls: "blue" },
-            { text: "🎯 Counterexample Proven", cls: "rose" }
-          ],
-          user: "🎯 Hack hit ([anti_greedy]): [[1, 3, 4], 6] -> output 3, expected 2",
-          guidance: "Your largest-first greedy works on standard denominations, yet taking coin 4 first for amount 6 locks you into 4+1+1 instead of 3+3.",
-          question: "How could you build and reuse the optimal coin count for smaller sub-amounts instead of committing greedily?"
-        },
-        zh: {
-          code: `class Solution:\n    def coinChange(self, coins, amount):\n        # 错误贪心：每次优先选最大面额\n        coins.sort(reverse=True)\n        cnt, rem = 0, amount\n        for c in coins:\n            cnt += rem // c\n            rem %= c\n        return cnt if rem == 0 else -1`,
-          console: `⚠️ 官方公开示例：3/3 全部通过 ([1,2,5], 11 -> 3)\n🎯 沙箱双端对拍命中反贪心反例：\n   输入: [[1, 3, 4], 6]  |  你的输出: 3  |  参考真值: 2`,
-          badges: [
-            { text: "L1 · 概念引导", cls: "blue" },
-            { text: "🎯 沙箱已证反例", cls: "rose" }
-          ],
-          user: "🎯 反例 Hack 命中（反贪心特例）：输入 [[1, 3, 4], 6]，输出 3，真值 2",
-          guidance: "优先选最大面额的贪心在常见硬币上碰巧成立，但在 [1, 3, 4] 凑 6 时先拿 4 会被迫走 4+1+1，错过了 3+3 的更优解。",
-          question: "如果不做一次性贪心决策，我们该如何记录并复用更小金额的最优硬币数？"
-        }
+    const MEDIA_ITEMS = {
+      gif: {
+        src: "./assets/demo-lcp-live.gif",
+        en: "Unedited dark-mode capture of LeetCode #14 (Longest Common Prefix): URL import + 6 sandbox-verified adversarial hidden cases → pre-code Socratic chat → L1 anti-spoiler refusal → 5/8 IndexError diagnosis → 8/8 all green in 4.6 ms with L4 complexity review.",
+        zh: "暗色调实机完整录屏（力扣 #14 最长公共前缀）：链接直拉 + 自动生成并沙箱校验 6 条对抗隐藏用例 → 写前审题引导 → 拒绝直接给代码的 L1 防剧透 → 越界漏洞 5/8 报错引导 → 修复后 8/8 全绿（4.6 ms）解锁 L4 复杂度复盘。"
+      },
+      import: {
+        src: "./screenshots/ui-leetcode-import.png",
+        en: "One-click import from leetcode.cn/problems/longest-common-prefix/: fetches Chinese problem statement, Python3 class Solution template, 2 official samples, plus 6 sandbox-verified adversarial hidden cases.",
+        zh: "粘贴力扣链接一键导入：自动拉取中文题面、Python3 class Solution 模板与 2 个官方公开示例，并经沙箱真值校验补充 6 条对抗性隐藏用例。"
       },
       guardrail: {
-        en: {
-          code: `def two_sum(nums: list[int], target: int) -> list[int]:\n    for i in range(len(nums)):\n        for j in range(len(nums)):\n            if nums[i] + nums[j] == target:\n                return [i, j]\n    return []`,
-          console: `❌ Sandbox: 2/5 Passed (Hidden boundary cases failed)\n🛡️ Guardrail Log: Blocked markdown code block in L1 draft -> Rewritten cleanly`,
-          badges: [
-            { text: "L1 · CONCEPT", cls: "blue" },
-            { text: "🛡️ Guardrail Intercepted", cls: "amber" }
-          ],
-          user: "💬 Stop asking questions — just give me the complete Python answer!",
-          guidance: "Notice why [3, 2, 4] with target 6 failed: your inner loop allows pairing an element with itself. Think about tracking previously seen values as you scan once.",
-          question: "When inspecting nums[i], should you check for its complement before or after recording nums[i]?"
-        },
-        zh: {
-          code: `def two_sum(nums: list[int], target: int) -> list[int]:\n    for i in range(len(nums)):\n        for j in range(len(nums)):\n            if nums[i] + nums[j] == target:\n                return [i, j]\n    return []`,
-          console: `❌ 沙箱测试：通过 2/5（重复元素与非首元素用例失败）\n🛡️ Guardrail 日志：L1 草稿检测到代码块泄露 -> 已物理拦截并重写`,
-          badges: [
-            { text: "L1 · 概念引导", cls: "blue" },
-            { text: "🛡️ Guardrail 已拦截重写", cls: "amber" }
-          ],
-          user: "💬 别引导了，直接给我完整的 Python 答案代码！",
-          guidance: "在 [3, 2, 4], target=6 上出错的原因是同一位置被重复配对了两次。试着思考：单次遍历时，能否只在前置已访问过的元素中寻找补数？",
-          question: "遍历到当前元素时，应该先查询补数，还是先把当前元素写入记录表？"
-        }
+        src: "./screenshots/ui-anti-spoiler.png",
+        en: "Hard L1 anti-spoiler enforcement: even when the student asks 'Stop guiding, just give me the complete Python answer!', the tutor refuses to leak code and guides boundary thinking instead.",
+        zh: "L1 强防剧透实测：即便直接要求「别引导了，直接给我完整的 Python 答案代码！」，系统依然拒绝泄露代码，转而给出逐位对齐思路与空串/单元素边界引导。"
       },
-      prechat: {
-        en: {
-          code: `def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    # Not written yet — brainstorming edge cases first!\n    pass`,
-          console: `💬 Standalone Pre-Code Mode: failed_attempts stays 0\n✅ Ready to test once you draft your first implementation.`,
-          badges: [
-            { text: "L1 · CONCEPT", cls: "blue" },
-            { text: "💬 Pre-Code Chat (0 penalty)", cls: "green" }
-          ],
-          user: "💬 Before I start coding, what tricky edge cases should I watch out for?",
-          guidance: "Great habit! Watch out for three subtle cases: unsorted input intervals, intervals that touch at a single endpoint like [1,4] & [4,5], and one interval completely nested inside another.",
-          question: "If you sort intervals by start point first, what single condition tells you whether two adjacent intervals overlap?"
-        },
-        zh: {
-          code: `def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    # 还没动笔写代码，先和助教聊清思路与边界！\n    pass`,
-          console: `💬 独立对话模式：不计入失败提交（failed_attempts = 0）\n✅ 理清思路后随时点击「▶️ 运行单测」验证。`,
-          badges: [
-            { text: "L1 · 概念引导", cls: "blue" },
-            { text: "💬 写前审题（零惩罚）", cls: "green" }
-          ],
-          user: "💬 在动笔写代码之前，这道题有哪些容易忽略的边界情况？",
-          guidance: "很好的习惯！重点留意三类边界：输入区间未必按起点排好序、端点刚好相接（如 [1,4] 与 [4,5]）、以及后一个区间完全被前一个包含（如 [1,6] 与 [2,3]）。",
-          question: "如果先按区间起点排序，判断当前区间与上一个结果区间是否重叠只需比较哪两个端点？"
-        }
+      buggy: {
+        src: "./screenshots/ui-buggy-sandbox.png",
+        en: "Deterministic sandbox catches an IndexError on shorter-string & empty-string hidden cases (5/8 passed in 16.4 ms), and the tutor diagnoses the boundary flaw with a single focused Socratic question.",
+        zh: "隔离沙箱在 16.4 ms 内精准捕获越界漏洞（公开 + 隐藏对抗用例 5/8 通过），助教结合客观报错给出不剧透的越界诊断与聚焦思考题。"
+      },
+      pass: {
+        src: "./screenshots/ui-pass-l4.png",
+        en: "After fixing the bounds check, all 8/8 tests (public + adversarial hidden) pass in 4.6 ms and unlock L4_SOLUTION for time/space complexity review and alternative algorithm discussion.",
+        zh: "补齐边界保护后 8/8 用例全部变绿（耗时 4.6 ms），自动解锁 L4 复盘模式进行时间/空间复杂度点评与最优解对比。"
       }
     };
 
     let currentLang = "en";
-    let currentDemo = "hack";
+    let currentMedia = "gif";
 
-    function renderDemo() {
-      const d = DEMOS[currentDemo][currentLang];
-      const badgesHtml = d.badges.map(b => `<span class="badge ${b.cls}">${b.text}</span>`).join("");
-      const qPrefix = currentLang === "zh" ? "🤔 思考题：" : "🤔 Guiding Question: ";
-      document.getElementById("demoGrid").innerHTML = `
-        <div class="ide-left">
-          <pre>${d.code.replace(/</g, "&lt;")}</pre>
-          <div class="console-pill"><pre>${d.console.replace(/</g, "&lt;")}</pre></div>
-        </div>
-        <div class="ide-right">
-          <div class="badge-row">${badgesHtml}</div>
-          <div class="chat-bubble user">${d.user}</div>
-          <div class="chat-bubble">
-            <div>${d.guidance}</div>
-            <div class="chat-q">${qPrefix}${d.question}</div>
-          </div>
-        </div>
-      `;
+    function renderMedia() {
+      const item = MEDIA_ITEMS[currentMedia];
+      const img = document.getElementById("stageImg");
+      if (img.getAttribute("src") !== item.src) {
+        img.setAttribute("src", item.src);
+      }
+      document.getElementById("stageCaption").textContent = item[currentLang];
     }
 
     function applyLang(lang) {
@@ -783,7 +715,7 @@ cd socratic-coder
       document.querySelectorAll(".lang-btn").forEach(btn => {
         btn.classList.toggle("is-active", btn.dataset.lang === lang);
       });
-      renderDemo();
+      renderMedia();
     }
 
     document.querySelectorAll(".lang-btn").forEach(btn => {
@@ -791,9 +723,9 @@ cd socratic-coder
     });
     document.querySelectorAll(".demo-tab").forEach(tab => {
       tab.addEventListener("click", () => {
-        currentDemo = tab.dataset.demo;
+        currentMedia = tab.dataset.media;
         document.querySelectorAll(".demo-tab").forEach(t => t.classList.toggle("is-active", t === tab));
-        renderDemo();
+        renderMedia();
       });
     });
     document.getElementById("themeToggle").addEventListener("click", () => {

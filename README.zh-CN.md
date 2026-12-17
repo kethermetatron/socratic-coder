@@ -16,6 +16,28 @@
 
 ---
 
+## 实机界面预览（暗色调实录 · 力扣 #14 最长公共前缀）
+
+### 1. 全流程实机演示（力扣直拉 → 对抗边界用例 → 防剧透拦截 → 越界报错引导 → 8/8 全绿 L4 复盘）
+
+![Socratic Coder 实机完整演示](docs/assets/demo-lcp-live.gif)
+
+### 2. 力扣链接一键导入 + 6 条沙箱真值校验的对抗隐藏用例
+
+![力扣单题导入与对抗隐藏用例](docs/screenshots/ui-leetcode-import.png)
+
+### 3. 防剧透拦截与沙箱客观报错引导
+
+![L1 防剧透拒绝直接吐代码](docs/screenshots/ui-anti-spoiler.png)
+
+![越界代码 5/8 沙箱报错与苏格拉底引导](docs/screenshots/ui-buggy-sandbox.png)
+
+### 4. 修复后 8/8 全绿通过（4.6 ms）并解锁 L4 复杂度复盘
+
+![8/8 全部通过与 L4 复杂度复盘](docs/screenshots/ui-pass-l4.png)
+
+---
+
 ## 核心特性
 
 ### 1. 确定性隔离代码沙箱（`sandbox.py`）

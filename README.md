@@ -16,6 +16,28 @@ Socratic Coder pairs a **zero-Docker isolated Python sandbox** with a **hard-cod
 
 ---
 
+## Interface Preview (Real-Machine Dark Mode — LeetCode #14)
+
+### 1. Live End-to-End Walkthrough (LeetCode URL Import → Anti-Spoiler → Sandbox Debug → L4 Pass)
+
+![Socratic Coder live walkthrough](docs/assets/demo-lcp-live.gif)
+
+### 2. One-Click LeetCode Import + 6 Sandbox-Verified Adversarial Hidden Cases
+
+![LeetCode import and adversarial hidden cases](docs/screenshots/ui-leetcode-import.png)
+
+### 3. Code-Level Anti-Spoiler Refusal & Sandbox-Driven Socratic Guidance
+
+![Anti-spoiler L1 refusal](docs/screenshots/ui-anti-spoiler.png)
+
+![Sandbox 5/8 boundary diagnosis](docs/screenshots/ui-buggy-sandbox.png)
+
+### 4. All 8/8 Tests Passing (4.6 ms) & L4 Complexity Review
+
+![All 8/8 passing and L4 review](docs/screenshots/ui-pass-l4.png)
+
+---
+
 ## Key Features
 
 ### 1. Deterministic Isolated Sandbox (`sandbox.py`)
